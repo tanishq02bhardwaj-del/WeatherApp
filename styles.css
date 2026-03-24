@@ -1,0 +1,201 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #a0d8f1, #2179c4);
+  min-height: 100vh;
+  padding: 40px 24px;
+  color: #e0f7ff;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #1e3a8a;
+  letter-spacing: 0.02em;
+}
+
+.mainBox {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container1 {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px;
+}
+
+.searchBox,
+.weatherBox,
+.consoleBox {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(180, 220, 255, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(100, 160, 200, 0.2);
+}
+
+.searchBox h3,
+.weatherBox h3,
+.consoleBox h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  margin-bottom: 14px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#cityInput {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid rgba(100, 160, 200, 0.4);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.5);
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#cityInput::placeholder {
+  color: #90cdf4;
+}
+
+#cityInput:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+#btn {
+  padding: 10px 20px;
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+#btn:hover {
+  background: #0284c7;
+}
+
+#btn:active {
+  transform: scale(0.97);
+}
+
+.searchedCities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.searchedCities p {
+  color: #90cdf4;
+  font-size: 0.82rem;
+}
+
+.chip {
+  background: rgba(173, 216, 230, 0.3);
+  color: #1e3a8a;
+  border: 1px solid rgba(30, 58, 138, 0.45);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip:hover {
+  background: rgba(173, 216, 230, 0.6);
+}
+
+#fetchData {
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.88rem;
+}
+
+.weather-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 10px 10px 14px;
+  border-left: 3px solid rgba(56, 189, 248, 0.6);
+  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 0 8px 8px 0;
+}
+
+.weather-row .label {
+  color: #0ea5e9;
+  font-size: 0.82rem;
+}
+
+.weather-row .value {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+#consoleOutput {
+  background: rgba(173, 216, 230, 0.25);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  backdrop-filter: blur(6px);
+}
+
+.log {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #1e293b;
+}
+
+.log-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.log.sync  .log-dot { background: #7c3aed; }
+.log.async .log-dot { background: #0ea5e9; }
+.log.macro .log-dot { background: #fbbf24; }
+.log.error .log-dot { background: #ef4444; }
+
+@media (max-width: 640px) {
+  .container1 {
+    grid-template-columns: 1fr;
+  }
+}
